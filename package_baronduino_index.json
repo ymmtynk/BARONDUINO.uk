@@ -1,0 +1,41 @@
+{
+  "packages": [
+    {
+      "name": "baronduino",
+      "maintainer": "BARONDUINO",
+      "websiteURL": "https://github.com/ymmtynk/BARONDUINO_EVERY",
+      "email": "",
+      "help": {
+        "online": "https://github.com/ymmtynk/BARONDUINO_EVERY"
+      },
+      "platforms": [
+        {
+          "name": "BARONDUINO Boards",
+          "architecture": "megaavr",
+          "version": "0.1.0",
+          "category": "Contributed",
+          "url": "https://raw.githubusercontent.com/ymmtynk/BARONDUINO_EVERY/main/software/boardmanager/baronduino-megaavr-0.1.0.zip",
+          "archiveFileName": "baronduino-megaavr-0.1.0.zip",
+          "checksum": "SHA-256:45fbfdead8a69a974e19f222622c5160e3beb5b51153dbfaf9febfe1ec3fd717",
+          "size": "1761",
+          "help": {
+            "online": "https://github.com/ymmtynk/BARONDUINO_EVERY"
+          },
+          "boards": [
+            {
+              "name": "BARONDUINO EVERY"
+            }
+          ],
+          "toolsDependencies": [
+            {
+              "packager": "arduino",
+              "name": "avrdude",
+              "version": "8.0.0-arduino1"
+            }
+          ]
+        }
+      ],
+      "tools": []
+    }
+  ]
+}
