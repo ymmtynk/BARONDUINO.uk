@@ -12,6 +12,31 @@
         {
           "name": "BARONDUINO Boards",
           "architecture": "megaavr",
+          "version": "0.1.1",
+          "category": "Contributed",
+          "url": "https://baronduino.uk/dist/baronduino-megaavr-0.1.1.zip",
+          "archiveFileName": "baronduino-megaavr-0.1.1.zip",
+          "checksum": "SHA-256:fb9c2135b947466d9ca9683e7c2950414eff70109da6cf1b22c5b7d65725673c",
+          "size": "1763",
+          "help": {
+            "online": "https://github.com/ymmtynk/BARONDUINO_EVERY"
+          },
+          "boards": [
+            {
+              "name": "BARONDUINO Every"
+            }
+          ],
+          "toolsDependencies": [
+            {
+              "packager": "arduino",
+              "name": "avrdude",
+              "version": "8.0.0-arduino1"
+            }
+          ]
+        },
+        {
+          "name": "BARONDUINO Boards",
+          "architecture": "megaavr",
           "version": "0.1.0",
           "category": "Contributed",
           "url": "https://baronduino.uk/dist/baronduino-megaavr-0.1.0.zip",
