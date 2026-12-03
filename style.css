@@ -55,3 +55,6 @@ a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #337
   .site-header .site-nav { grid-column: 1 / -1; grid-row: 2; }
   .site-languages { grid-column: 2; grid-row: 1; }
 }
+
+.site-languages a { display: inline-flex; align-items: center; gap: 5px; }
+.site-languages img { width: 18px; height: 12px; object-fit: contain; display: block; }
