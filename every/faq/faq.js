@@ -24,7 +24,10 @@ function filterQuestions() {
     group.hidden = !Array.from(group.querySelectorAll('.faq-item')).some(question => !question.hidden);
   }
 
-  searchStatus.textContent = query ? `${matches}件の質問が見つかりました` : '';
+  const result = document.documentElement.lang === 'en'
+    ? `${matches} ${matches === 1 ? 'question found' : 'questions found'}`
+    : `${matches}件の質問が見つかりました`;
+  searchStatus.textContent = query ? result : '';
 }
 
 function revealHash() {
