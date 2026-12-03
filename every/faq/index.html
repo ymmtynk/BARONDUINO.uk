@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Q&A | BARONDUINO Every</title>
+<meta name="description" content="BARONDUINO Everyの購入、Arduino IDEの設定、埋込先への接続、LED、トラブル対応についての質問と回答。">
+<meta property="og:title" content="Q&A | BARONDUINO Every">
+<meta property="og:description" content="BARONDUINO Everyのよくある質問と回答。">
+<meta property="og:image" content="https://baronduino.uk/assets/product/size-comparison-og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="stylesheet" href="/style.css">
+<script src="/every/faq/faq.js" defer></script>
+</head>
+<body>
+<nav class="site-nav" aria-label="メインナビゲーション">
+<a href="/"><strong>BARONDUINO.uk</strong></a>
+<span><a href="/every/" aria-current="true">Every</a><a href="/classic/">Classic</a><a href="https://github.com/ymmtynk/BARONDUINO_EVERY">GitHub ↗</a></span>
+</nav>
+<nav class="every-nav" aria-label="Everyのページ"><span class="every-nav-label">Every</span><div><a href="/every/">情報全般</a><a href="/every/start/">スタートガイド</a><a href="/every/faq/" aria-current="page">Q&A</a></div></nav>
+<main class="faq-page">
+<header class="faq-intro" id="faq-top">
+<h1>Q&A</h1>
+<nav class="faq-categories" aria-label="質問の分類"><a href="#purchase">購入・商品選び</a><a href="#specs">互換性・製品仕様</a><a href="#setup">使い始める・IDE設定</a><a href="#connection">埋込先への接続・シリアル通信</a><a href="#led">LEDの見方</a><a href="#trouble">困ったとき</a><a href="#resources">公開資料・利用・サポート</a></nav>
+<div class="faq-search" hidden><label for="faq-search">質問・回答を検索</label><input id="faq-search" type="search" placeholder="キーワードを入力" aria-controls="faq-groups" autocomplete="off"><p id="faq-status" role="status" aria-live="polite"></p></div>
+</header>
+<div id="faq-groups"><section class="faq-group" id="purchase" aria-labelledby="heading-purchase"><h2 id="heading-purchase">購入・商品選び</h2><details class="faq-item" id="q05">
+<summary>初めて買う場合は、どの商品を選べばよいですか？</summary>
+<div class="faq-answer"><p>BODY 1個とHEAD 1個が付属するスタートアップセットを選んでください。追加のHEADは、柄がランダムの単品と、切り離して使う5枚シートを予定しています。</p><p class="faq-permalink"><a href="#q05" aria-label="この質問へのリンク">この質問へのリンク</a></p></div>
+</details>
+<details class="faq-item" id="q06">
+<summary>BODYだけ買えますか？</summary>
+<div class="faq-answer"><p>BODYはスタートアップセットに付属します。商品構成はスタートアップセット、HEAD単品、HEAD 5枚シートの3種類です。</p><p class="faq-permalink"><a href="#q06" aria-label="この質問へのリンク">この質問へのリンク</a></p></div>
+</details>
+<details class="faq-item" id="q07">
+<summary>どこで買えますか？ 価格はいくらですか？</summary>
+<div class="faq-answer"><p>スイッチサイエンスでの販売を予定しています。価格と販売開始日は、決まり次第公式サイトで案内します。</p><p class="faq-permalink"><a href="#q07" aria-label="この質問へのリンク">この質問へのリンク</a></p></div>
+</details>
+<details class="faq-item" id="q08">
+<summary>HEADのトランプ柄を選べますか？</summary>
+<div class="faq-answer"><p>単品の柄はランダムで、指定はできません。柄による機能の違いはありません。5枚シートには♠A・♥Q・♦K・♣J・JOKERが1枚ずつ含まれます。</p><p class="faq-permalink"><a href="#q08" aria-label="この質問へのリンク">この質問へのリンク</a></p></div>
+</details>
+<details class="faq-item" id="q11">
+<summary>使い始めるために必要なものは何ですか？</summary>
+<div class="faq-answer"><p>HEAD、BODY、データ通信対応のUSB Type-Cケーブル、Arduino IDEを使うPCが必要です。最初の動作確認は、<a href="/every/start/">スタートガイドのBlink手順</a>に沿って進めてください。</p><p class="faq-permalink"><a href="#q11" aria-label="この質問へのリンク">この質問へのリンク</a></p></div>
+</details>
+<details class="faq-item" id="q34">
+<summary>出荷時にスケッチは書き込まれていますか？</summary>
+<div class="faq-answer"><p>出荷時はブランクで、スケッチは書き込まれていません。最初にBlinkなどを書き込んで、動作を確認してください。</p><p class="faq-permalink"><a href="#q34" aria-label="この質問へのリンク">この質問へのリンク</a></p></div>
+</details><a class="faq-back" href="#faq-top">分類へ戻る ↑</a></section><section class="faq-group" id="specs" aria-labelledby="heading-specs"><h2 id="heading-specs">互換性・製品仕様</h2><details class="faq-item" id="q01">
+<summary>BARONDUINO Everyは何に使うものですか？</summary>
+<div class="faq-answer"><p>機器や回路の中に埋め込んで使う、超小型のArduino Nano Every派生ボードです。マイコン本体のHEADと、スケッチ書き込み・USBシリアル通信用のBODYで構成されています。</p><p class="faq-permalink"><a href="#q01" aria-label="この質問へのリンク">この質問へのリンク</a></p></div>
+</details>
+<details class="faq-item" id="q02">
+<summary>Arduino Nano Everyのスケッチを使えますか？</summary>
+<div class="faq-answer"><p>スケッチとピン番号（D0〜D13、A0〜A7）はArduino Nano Everyと共通です。BARONDUINO Every用のボード定義を導入して使用してください。基板の形と端子の並びはNano Everyと異なり、3.3V出力・VIN・RESET・AREFの端子はありません。</p><p class="faq-permalink"><a href="#q02" aria-label="この質問へのリンク">この質問へのリンク</a></p></div>
+</details>
+<details class="faq-item" id="q03">
+<summary>HEADとBODYの役割は何ですか？</summary>
+<div class="faq-answer"><p>HEADはATmega4809を搭載したマイコン本体です。BODYはPCとHEADをつなぎ、スケッチ書き込みとシリアル通信を行います。埋込先でHEADに電源を供給すれば、書き込んだスケッチをHEAD単体で動かせます。</p><p class="faq-permalink"><a href="#q03" aria-label="この質問へのリンク">この質問へのリンク</a></p></div>
+</details>
+<details class="faq-item" id="q04">
+<summary>BODYはHEADごとに必要ですか？</summary>
+<div class="faq-answer"><p>1台のBODYを使い、複数のHEADへ順番にスケッチを書き込めます。書き込み後のHEADは、埋込先から給電して動作させます。</p><p class="faq-permalink"><a href="#q04" aria-label="この質問へのリンク">この質問へのリンク</a></p></div>
+</details>
+<details class="faq-item" id="q09">
+<summary>大きさはどのくらいですか？</summary>
+<div class="faq-answer"><p>HEADの基板外形は25.40 × 10.16 mm、実装厚の設計目安は約1.8 mmです。BODYは31 × 28 mm、ペデスタルを含む高さの設計目安は約8 mmです。BODYの突起部と取付用スペーサーは、この高さに含みません。</p><p class="faq-permalink"><a href="#q09" aria-label="この質問へのリンク">この質問へのリンク</a></p></div>
+</details>
+<details class="faq-item" id="q10">
+<summary>ClassicとEveryは同じものですか？</summary>
+<div class="faq-answer"><p>ClassicはATmega328Pを搭載したArduino Uno互換の旧製品です。EveryはATmega4809を搭載し、Arduino Nano Everyのスケッチとピン番号に対応する製品です。使用するボード設定と接続方法は、それぞれの資料を確認してください。</p><p class="faq-permalink"><a href="#q10" aria-label="この質問へのリンク">この質問へのリンク</a></p></div>
+</details>
+<details class="faq-item" id="q31">
+<summary>電源電圧は何Vですか？</summary>
+<div class="faq-answer"><p>HEADは5V電源で使用する製品です。BODYにHEADを装着して使う場合は、BODYから給電されます。埋込先で動かす場合は、HEADに5Vを供給してください。</p><p class="faq-permalink"><a href="#q31" aria-label="この質問へのリンク">この質問へのリンク</a></p></div>
+</details><a class="faq-back" href="#faq-top">分類へ戻る ↑</a></section><section class="faq-group" id="setup" aria-labelledby="heading-setup"><h2 id="heading-setup">使い始める・IDE設定</h2><details class="faq-item" id="q12">
+<summary>充電用USBケーブルでも使えますか？</summary>
+<div class="faq-answer"><p>スケッチ書き込みにはデータ通信対応のケーブルを使用してください。充電専用ケーブルでは、電源LEDが点灯してもPCとの通信ができません。</p><p class="faq-permalink"><a href="#q12" aria-label="この質問へのリンク">この質問へのリンク</a></p></div>
+</details>
+<details class="faq-item" id="q13">
+<summary>ボードマネージャには何を入れればよいですか？</summary>
+<div class="faq-answer"><p>Arduino IDEの追加のボードマネージャURLに <code>https://baronduino.uk/package_baronduino_index.json</code> を登録します。先に「Arduino megaAVR Boards」を、続いて「BARONDUINO Boards 0.1.1」をインストールしてください。詳しい操作は<a href="/every/start/">スタートガイド</a>で案内します。</p><p class="faq-permalink"><a href="#q13" aria-label="この質問へのリンク">この質問へのリンク</a></p></div>
+</details>
+<details class="faq-item" id="q14">
+<summary>なぜArduino megaAVR Boardsも必要なのですか？</summary>
+<div class="faq-answer"><p>BARONDUINO Boardsは、Arduino megaAVR Boardsに含まれるNano Every用のコアとピン定義を参照するためです。Arduino megaAVR Boardsを先にインストールしてください。</p><p class="faq-permalink"><a href="#q14" aria-label="この質問へのリンク">この質問へのリンク</a></p></div>
+</details>
+<details class="faq-item" id="q15">
+<summary>IDEではどのボードとポートを選びますか？</summary>
+<div class="faq-answer"><p>ボードは「BARONDUINO Boards → BARONDUINO Every」を選び、BODYを接続したポートを選択します。BODYを接続したときのボード自動選択に対応予定です。</p><p class="faq-permalink"><a href="#q15" aria-label="この質問へのリンク">この質問へのリンク</a></p></div>
+</details>
+<details class="faq-item" id="q16">
+<summary>手動で入れた古いボード定義がある場合は？</summary>
+<div class="faq-answer"><p>ボードマネージャ版への移行時は、スケッチブックの <code>hardware/baronduino/megaavr/</code> に置いた旧手動導入版を取り除いてください。同じ名前のボードが重複して表示されるのを防げます。自分で編集した設定がある場合は、先に控えを残してください。</p><p class="faq-permalink"><a href="#q16" aria-label="この質問へのリンク">この質問へのリンク</a></p></div>
+</details>
+<details class="faq-item" id="q20">
+<summary>USBを外すとスケッチは消えますか？</summary>
+<div class="faq-answer"><p>書き込んだスケッチはHEADに保存されます。BODYを外した後も、HEADに埋込先から5Vを給電すれば動作します。</p><p class="faq-permalink"><a href="#q20" aria-label="この質問へのリンク">この質問へのリンク</a></p></div>
+</details><a class="faq-back" href="#faq-top">分類へ戻る ↑</a></section><section class="faq-group" id="connection" aria-labelledby="heading-connection"><h2 id="heading-connection">埋込先への接続・シリアル通信</h2><details class="faq-item" id="q17">
+<summary>機器に埋め込んだ後もスケッチを書き込めますか？</summary>
+<div class="faq-answer"><p>HEAD表面のGND・UPDI・RX・TX端子へBODYから接続して、スケッチ書き込みやシリアル通信を続けられます。埋込先の筐体や基板は、この端子へアクセスできるように設計してください。HEADのデバッグ端子は1×4、BODYのJ2は1×7の2.54 mmピッチのスルーホールで、ヘッダは通常未実装です。</p><p class="faq-permalink"><a href="#q17" aria-label="この質問へのリンク">この質問へのリンク</a></p></div>
+</details>
+<details class="faq-item" id="q18">
+<summary>スケッチ書き込みは2本の配線でできますか？</summary>
+<div class="faq-answer"><p>HEADを埋込先から給電している場合は、GNDとUPDIの2本でスケッチを書き込めます。シリアルモニタも使う場合はRXとTXを追加します。この接続ではBODYの5V線を接続せず、BODY J2の5V EN（6–7番）のショートピンを外してください。給電と接続の条件は<a href="#q32">外部給電しながらの接続</a>を確認してください。</p><p class="faq-permalink"><a href="#q18" aria-label="この質問へのリンク">この質問へのリンク</a></p></div>
+</details>
+<details class="faq-item" id="q19">
+<summary>RXとTXはどう接続すればよいですか？</summary>
+<div class="faq-answer"><p>HEADのデバッグ端子とBODYのJ2の1〜4番を、番号どおりにつなぎます。対応は次のとおりです。</p>
+<div class="faq-table"><table><thead><tr><th scope="col">番号</th><th scope="col">HEADのデバッグ端子</th><th scope="col">BODYのJ2</th></tr></thead><tbody>
+<tr><td>1</td><td>GND</td><td>GND</td></tr>
+<tr><td>2</td><td>UPDI</td><td>UPDI</td></tr>
+<tr><td>3</td><td>RX</td><td>RXout</td></tr>
+<tr><td>4</td><td>TX</td><td>TXin</td></tr>
+</tbody></table></div>
+<p><a href="https://baronduino.uk/every/start/">配線図と接続手順</a></p><p class="faq-permalink"><a href="#q19" aria-label="この質問へのリンク">この質問へのリンク</a></p></div>
+</details>
+<details class="faq-item" id="q32">
+<summary>埋込先から給電しながらBODYをUSB接続できますか？</summary>
+<div class="faq-answer"><p>HEADの表面デバッグ端子とBODYのJ2を使う接続では、BODY J2の5V EN（6–7番）のショートピンを外し、GND・UPDI、必要に応じてRX・TXを接続します。HEADへの5Vは埋込先から供給します。</p>
+<ul><li>埋込先の電源が切れている間は、BODYを接続したままにしないでください。BODYの信号線からHEADへ電流が流れ込むためです。</li><li>埋込先から給電中のHEADを、BODYのペデスタル（ポゴ）に載せないでください。ポゴの5V接点はBODYの5Vに常時つながっています。</li><li>BODY J2の5V EN（6–7番）は外して使用してください。外部給電と同時にショートすると、2つの5V電源が直結します。</li></ul>
+<p><a href="https://baronduino.uk/every/start/">配線図と接続手順</a></p><p class="faq-permalink"><a href="#q32" aria-label="この質問へのリンク">この質問へのリンク</a></p></div>
+</details>
+<details class="faq-item" id="q33">
+<summary>SerialとSerial1はどう使い分けますか？</summary>
+<div class="faq-answer"><p>BODY経由のシリアルモニタは <code>Serial</code>、側面端子D0/D1のUARTは <code>Serial1</code> を使用します。Arduino Nano Everyと同じ使い分けです。</p><p class="faq-permalink"><a href="#q33" aria-label="この質問へのリンク">この質問へのリンク</a></p></div>
+</details><a class="faq-back" href="#faq-top">分類へ戻る ↑</a></section><section class="faq-group" id="led" aria-labelledby="heading-led"><h2 id="heading-led">LEDの見方</h2><details class="faq-item" id="q21">
+<summary>HEADの赤と青のLEDは何を示しますか？</summary>
+<div class="faq-answer"><p>HEADのP（Pow、赤）は電源表示です。M（Mon、青）はD13に接続され、ユーザーのスケッチで点灯・消灯を制御します。Blinkでは、この青いLEDを点滅させます。BODYのMON（青）はシリアルモニタの接続状態を示します。</p><p class="faq-permalink"><a href="#q21" aria-label="この質問へのリンク">この質問へのリンク</a></p></div>
+</details>
+<details class="faq-item" id="q22">
+<summary>HEADの青LEDが点灯していません。どうすればよいですか？</summary>
+<div class="faq-answer"><p>出荷時はスケッチが書き込まれていません。HEADの赤いP LEDで給電を確認し、まずBlinkを書き込んでください。HEADの青いM LEDは、書き込んだスケッチに応じて動作します。</p><p class="faq-permalink"><a href="#q22" aria-label="この質問へのリンク">この質問へのリンク</a></p></div>
+</details>
+<details class="faq-item" id="q23">
+<summary>BODYの4つのLEDは何を示しますか？</summary>
+<div class="faq-answer"><p>LEDの動きはBODYファームウェアの版により変わることがあります。以下はrev6時点の動作です。</p>
+<div class="faq-table"><table><thead><tr><th scope="col">LED</th><th scope="col">色</th><th scope="col">表示する状態</th></tr></thead><tbody>
+<tr><td>PWR</td><td>緑</td><td>USB給電中に点灯</td></tr>
+<tr><td>MON</td><td>青</td><td>MONモードでPCがポートを開いている間（DTRオン）に点灯</td></tr>
+<tr><td>PROG</td><td>橙</td><td>スケッチ書き込みモード中に点灯</td></tr>
+<tr><td>HEAD</td><td>赤</td><td>MONモードでHEAD未接続時に0.5秒周期で点滅。接続検出時は消灯。PROGモード中は直前の表示を保持</td></tr>
+</tbody></table></div>
+<p><a href="https://baronduino.uk/every/start/">LEDの図解</a></p><p class="faq-permalink"><a href="#q23" aria-label="この質問へのリンク">この質問へのリンク</a></p></div>
+</details>
+<details class="faq-item" id="q24">
+<summary>BODYのMONは、通信するたびに点滅するのですか？</summary>
+<div class="faq-answer"><p>BODYのMONは、MONモードでシリアルポートが開かれている状態を示します。通信中かどうかは、シリアルモニタに表示されるデータで確認してください。</p><p class="faq-permalink"><a href="#q24" aria-label="この質問へのリンク">この質問へのリンク</a></p></div>
+</details><a class="faq-back" href="#faq-top">分類へ戻る ↑</a></section><section class="faq-group" id="trouble" aria-labelledby="heading-trouble"><h2 id="heading-trouble">困ったとき</h2><details class="faq-item" id="q25">
+<summary>PCにポートが表示されません。</summary>
+<div class="faq-answer"><p>データ通信対応のUSBケーブルを使用しているか確認し、接続をやり直してください。BODYのPWR LEDと、PC側の接続機器一覧も確認してください。</p><p class="faq-permalink"><a href="#q25" aria-label="この質問へのリンク">この質問へのリンク</a></p></div>
+</details>
+<details class="faq-item" id="q26">
+<summary>スケッチを書き込めません。</summary>
+<div class="faq-answer"><p>IDEのボードとポートの選択、HEADの向きと装着状態、外部配線を使う場合は給電とGND・UPDIの接続を確認してください。IDEに表示されたエラー全文を控えると、原因を調べやすくなります。</p><p class="faq-permalink"><a href="#q26" aria-label="この質問へのリンク">この質問へのリンク</a></p></div>
+</details>
+<details class="faq-item" id="q27">
+<summary>シリアルモニタに何も表示されません。</summary>
+<div class="faq-answer"><p>BODY経由のシリアルモニタには、スケッチで <code>Serial</code> を使います。側面端子のD0/D1を使う通信は <code>Serial1</code> です。IDEで対象のポートとスケッチに合わせた通信速度を選択し、シリアル出力する内容になっているか確認してください。埋込先で外部配線を使っている場合は、RX・TX・GNDの接続も確認します。</p><p class="faq-permalink"><a href="#q27" aria-label="この質問へのリンク">この質問へのリンク</a></p></div>
+</details><a class="faq-back" href="#faq-top">分類へ戻る ↑</a></section><section class="faq-group" id="resources" aria-labelledby="heading-resources"><h2 id="heading-resources">公開資料・利用・サポート</h2><details class="faq-item" id="q28">
+<summary>BODY自身のファームウェアも更新できますか？</summary>
+<div class="faq-answer"><p>BODY自身のファームウェア更新手順は、GitHubの開発資料で案内しています。HEADへのスケッチ書き込みと操作が異なるため、該当するファームウェア版の説明を確認してください。</p>
+<p><a href="https://github.com/ymmtynk/BARONDUINO_EVERY_BODY/tree/main/firmware">BODYのファームウェア資料</a></p><p class="faq-permalink"><a href="#q28" aria-label="この質問へのリンク">この質問へのリンク</a></p></div>
+</details>
+<details class="faq-item" id="q29">
+<summary>設計データやソースコードはどこにありますか？</summary>
+<div class="faq-answer"><p>技術資料とボード定義は<a href="https://github.com/ymmtynk/BARONDUINO_EVERY">GitHubの製品リポジトリ</a>で案内しています。BODYの公開設計データとファームウェアは<a href="https://github.com/ymmtynk/BARONDUINO_EVERY_BODY">BODY専用リポジトリ</a>にあります。各配布物の公開版とライセンスを確認してください。</p><p class="faq-permalink"><a href="#q29" aria-label="この質問へのリンク">この質問へのリンク</a></p></div>
+</details>
+<details class="faq-item" id="q30">
+<summary>自作の機器や販売する製品に使えますか？</summary>
+<div class="faq-answer"><p>はい。自作の機器や商用製品の埋込先に使えます。公開データやソフトウェアを利用・改変・再配布する場合は、対象ごとのライセンスをご確認ください。</p>
+<p><a href="https://baronduino.uk/rights/">著作権・ライセンス</a></p><p class="faq-permalink"><a href="#q30" aria-label="この質問へのリンク">この質問へのリンク</a></p></div>
+</details>
+<details class="faq-item" id="q35">
+<summary>故障や交換について、どこに相談すればよいですか？</summary>
+<div class="faq-answer"><p>ご購入の販売店へお問い合わせください。</p><p class="faq-permalink"><a href="#q35" aria-label="この質問へのリンク">この質問へのリンク</a></p></div>
+</details><a class="faq-back" href="#faq-top">分類へ戻る ↑</a></section></div>
+</main>
+<footer>BARONDUINO for EveryBODY, EveryBODY for BARONDUINO.<br>BARONDUINO · BORN TO BE EMBEDDED.<br>© 2026 BARONDUINO　<a href="/rights/">著作権・ライセンス</a><br>Arduino is a trademark of Arduino S.r.l.</footer>
+</body>
+</html>
