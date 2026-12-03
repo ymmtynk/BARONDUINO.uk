@@ -26,8 +26,10 @@
 <ol><li>In Arduino IDE Settings or Preferences, add this URL under <strong>Additional Boards Manager URLs</strong>:<div class="url">https://baronduino.uk/package_baronduino_index.json</div></li><li>Open Boards Manager and install <strong>Arduino megaAVR Boards</strong>.</li><li>Install <strong>BARONDUINO Boards 0.1.1</strong>.</li></ol>
 <h2>Upload Blink</h2><ol><li>Seat HEAD in the pedestal in the orientation shown below. Match the contacts before connecting USB.</li><li>Connect BODY to the computer using a USB-C data cable.</li><li>Choose <strong>BARONDUINO Boards → BARONDUINO Every</strong> and select the port for BODY.</li><li>Open <strong>File → Examples → 01.Basics → Blink</strong> and click <strong>Upload</strong>. HEAD’s blue M LED should blink.</li></ol>
 <img class="product" src="/assets/product/body_ped_head_t_s.png" alt="HEAD seated in the BODY pedestal, with its marked end facing the BODY status LEDs">
-<p><a href="/every/start/guide-v09.pdf" hreflang="ja">Illustrated print guide (Japanese PDF)</a></p>
-<h2>Program HEAD inside your device</h2><p>If your device supplies HEAD with 5 V, connect GND and UPDI through BODY J2. Remove the J2 5V EN jumper (pins 6–7) and leave BODY’s 5 V line disconnected. Add HEAD RX to J2 pin 3 (RXout) and HEAD TX to pin 4 (TXin) for serial communication.</p><p>Disconnect BODY from HEAD before turning off the device’s power. Keep an externally powered HEAD out of the BODY pedestal. <a href="/en/every/faq/#q32">External power and connection details</a></p>
+<h2>Illustrated guide</h2>
+<a href="guide-v09-en.png"><img src="guide-v09-en.png" alt="English illustrated guide for setup, uploading Blink, wiring and troubleshooting" style="display:block;width:100%;height:auto"></a>
+<p><a class="button secondary" href="guide-v09-en.pdf">Print guide (English PDF)</a></p>
+<h2>Program HEAD in the host device</h2><p>If the host device (the device HEAD is embedded in) supplies HEAD with 5 V, connect GND and UPDI through BODY J2. Remove the J2 5V EN jumper (pins 6–7) and leave BODY’s 5 V line disconnected. Add HEAD RX to J2 pin 3 (RXout) and HEAD TX to pin 4 (TXin) for serial communication.</p><p>Disconnect BODY from HEAD before powering off the host device. Keep an externally powered HEAD out of the BODY pedestal. <a href="/en/every/faq/#q32">External power and connection details</a></p>
 </section></main>
 <footer>BARONDUINO for EveryBODY, EveryBODY for BARONDUINO.<br>© 2026 BARONDUINO · <a href="/en/rights/">Copyright and licensing</a><br>Arduino is a trademark of Arduino S.r.l.</footer>
 </body>
