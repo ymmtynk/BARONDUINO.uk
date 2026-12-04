@@ -9,6 +9,7 @@
 <link rel="alternate" hreflang="en" href="https://baronduino.uk/en/every/start/">
 <link rel="icon" href="/assets/favicon.png" type="image/png">
 <link rel="stylesheet" href="/style.css">
+<style>.startup-guide{max-width:1500px;padding:24px 3%}.startup-guide-visual{padding:0}.startup-guide-visual h1{font-size:clamp(24px,4vw,42px)}</style>
 </head>
 <body>
 <header class="site-header">
@@ -20,17 +21,26 @@
   </nav>
 </header>
 <nav class="every-nav" aria-label="Every pages"><span class="every-nav-label">Every</span><div><a href="/en/every/">Overview</a><a href="/en/every/start/" aria-current="page">Getting Started</a><a href="/en/every/faq/">Q&amp;A</a></div></nav>
-<main>
-<section><h1>Getting Started</h1><p>You will need a HEAD, a BODY with its pedestal, a USB-C data cable and a computer with <a href="https://www.arduino.cc/en/software">Arduino IDE 2</a>.</p>
+<main class="startup-guide">
+<section class="startup-guide-visual">
+<h1>Getting Started</h1>
+<p>Open the image to view it at full size.</p>
+<a href="guide-v3-en.png"><img src="guide-v3-en.png" alt="BARONDUINO Every illustrated startup guide" style="display:block;width:100%;height:auto"></a>
+<p><a class="button secondary" href="guide-v3-en.pdf">Print guide (PDF)</a> <a class="button secondary" href="https://www.arduino.cc/en/software">Arduino IDE</a></p>
+</section>
+<section>
 <h2>Install the board packages</h2>
-<ol><li>In Arduino IDE Settings or Preferences, add this URL under <strong>Additional Boards Manager URLs</strong>:<div class="url" id="boardurl">https://baronduino.uk/package_baronduino_index.json</div><button type="button" class="button" onclick="navigator.clipboard.writeText(document.getElementById('boardurl').textContent).then(()=>this.textContent='Copied').catch(()=>this.textContent='Select and copy the URL above')">Copy URL</button></li><li>Open Boards Manager and install <strong>Arduino megaAVR Boards</strong>.</li><li>Install <strong>BARONDUINO Boards 0.1.1</strong>.</li></ol>
+<p>You will need a HEAD, a BODY with its pedestal, a USB-C data cable, and a computer with Arduino IDE 2.</p>
+<ol><li>In Arduino IDE Settings or Preferences, add this URL under <strong>Additional Boards Manager URLs</strong>:<div class="url" id="boardurl" style="overflow-wrap:anywhere">https://baronduino.uk/package_baronduino_index.json</div><button type="button" class="button" onclick="navigator.clipboard.writeText(document.getElementById('boardurl').textContent).then(()=>this.textContent='Copied').catch(()=>this.textContent='Select and copy the URL above')">Copy URL</button></li><li>Open Boards Manager and install <strong>Arduino megaAVR Boards</strong>.</li><li>Install <strong>BARONDUINO Boards 0.1.1</strong>.</li></ol>
+</section>
+<section>
 <h2>Upload Blink</h2><ol><li>Seat HEAD in the pedestal in the orientation shown below. Match the contacts before connecting USB.</li><li>Connect BODY to the computer using a USB-C data cable.</li><li>Choose <strong>BARONDUINO Boards → BARONDUINO Every</strong> and select the port for BODY.</li><li>Open <strong>File → Examples → 01.Basics → Blink</strong> and click <strong>Upload</strong>. HEAD’s blue M LED should blink.</li></ol>
 <img class="product" src="/assets/product/body_ped_head_t_s.png" alt="HEAD seated in the BODY pedestal, with its marked end facing the BODY status LEDs">
-<h2>Illustrated guide</h2>
-<a href="guide-v3-en.png"><img src="guide-v3-en.png" alt="English illustrated guide for setup, uploading Blink, wiring and troubleshooting" style="display:block;width:100%;height:auto"></a>
-<p><a class="button secondary" href="guide-v3-en.pdf">Print guide (English PDF)</a></p>
+</section>
+<section>
 <h2>Program HEAD in the host device</h2><p>If the host device (the device HEAD is embedded in) supplies HEAD with 5 V, connect GND and UPDI through BODY J2. Remove the J2 5V EN jumper (pins 6–7) and leave BODY’s 5 V line disconnected. Add HEAD RX to J2 pin 3 (RXout) and HEAD TX to pin 4 (TXin) for serial communication.</p><p>Disconnect BODY from HEAD before powering off the host device. Keep an externally powered HEAD out of the BODY pedestal. <a href="/en/every/faq/#q32">External power and connection details</a></p>
-</section></main>
-<footer>BARONDUINO for EveryBODY, EveryBODY for BARONDUINO.<br>© 2026 BARONDUINO · <a href="/en/rights/">Copyright and licensing</a><br>Arduino is a trademark of Arduino S.r.l.</footer>
+</section>
+</main>
+<footer>BARONDUINO for EveryBODY, EveryBODY for BARONDUINO.<br>BARONDUINO · BORN TO BE EMBEDDED.<br>© 2026 BARONDUINO · <a href="/en/rights/">Copyright and licensing</a><br>Arduino is a trademark of Arduino S.r.l.</footer>
 </body>
 </html>
