@@ -160,14 +160,11 @@ a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #337
 }
 
 .support-revisions {
-  display: grid;
-  grid-template-columns: minmax(0, 220px) minmax(0, 110px);
-  gap: 1rem;
-  align-items: end;
   margin: 0.75rem 0 1.25rem;
 }
 
 .support-revision {
+  max-width: 120px;
   margin: 0;
 }
 
@@ -201,7 +198,7 @@ a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #337
 }
 
 .support-revision--body {
-  max-width: 128px;
+  max-width: 158px;
 }
 
 .support-revision figcaption {
