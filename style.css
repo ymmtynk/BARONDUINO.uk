@@ -67,7 +67,8 @@ a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #337
   padding-block: 1rem;
 }
 
-.support-page h1 {
+.support-page h1,
+.support-page #support-help-title {
   margin: 0 0 0.25rem;
   font-size: 1.8rem;
 }
@@ -132,6 +133,10 @@ a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #337
 
 .support-actions > p {
   margin: 0;
+}
+
+.support-page > .support-help {
+  margin-top: 2rem;
 }
 
 .support-page .support-help article {
