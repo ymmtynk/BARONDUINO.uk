@@ -86,9 +86,16 @@ a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #337
   margin-inline-start: 0.45em;
 }
 
-.support-revision {
+.support-revisions {
+  display: grid;
+  grid-template-columns: minmax(0, 220px) minmax(0, 110px);
+  gap: 1rem;
+  align-items: end;
   margin: 0.75rem 0 1.25rem;
-  max-width: 32rem;
+}
+
+.support-revision {
+  margin: 0;
 }
 
 .support-revision-image {
@@ -111,6 +118,13 @@ a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #337
   border: 2px solid #ff303d;
   border-radius: 2px;
   box-shadow: 0 0 0 1px #fff;
+}
+
+.support-revision--body .support-revision-highlight {
+  left: 69.4%;
+  top: 13%;
+  width: 12.4%;
+  height: 4.5%;
 }
 
 .support-revision figcaption {
