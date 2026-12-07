@@ -189,10 +189,14 @@ a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #337
 }
 
 .support-revision--body .support-revision-highlight {
-  left: 69.4%;
-  top: 13%;
-  width: 12.4%;
+  left: 69%;
+  top: 13.4%;
+  width: 12.8%;
   height: 4.5%;
+}
+
+.support-revision--body {
+  max-width: 128px;
 }
 
 .support-revision figcaption {
