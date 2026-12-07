@@ -2,8 +2,8 @@ const supportForm = document.getElementById('support-form');
 const statusLine = document.getElementById('support-status');
 const submitButton = supportForm.querySelector('button[type="submit"]');
 const api = 'https://support-api.baronduino.uk';
-let widget;
-let verified = false;
+let verified = '';
+let preserveResult = false;
 let pending = false;
 const en = document.documentElement.lang === 'en';
 
@@ -11,26 +11,20 @@ function show(message) {
   statusLine.textContent = supportForm.dataset[message];
 }
 
-async function initialize() {
-  try {
-    const response = await fetch(api + '/config');
-    if (!response.ok) throw Error();
-    const { siteKey } = await response.json();
-    if (!siteKey) throw Error();
-    widget = window.turnstile.render('#support-verification', {
-      sitekey: siteKey,
-      action: 'support',
-      callback: () => { verified = true; },
-      'expired-callback': () => { verified = false; },
-      'error-callback': (code) => {
-        verified = false;
-        statusLine.textContent = (en ? 'Verification error: ' : '認証エラー：') + code;
-      },
-    });
-  } catch {
-    show('failed');
+window.supportVerified = (value) => {
+  verified = value;
+  if (!pending && !preserveResult) statusLine.textContent = en ? 'Verification complete. You can send the form.' : '認証が完了しました。送信できます。';
+};
+window.supportVerificationExpired = () => { verified = ''; };
+window.supportVerificationError = (code) => {
+  verified = '';
+  statusLine.textContent = (en ? 'Verification error: ' : '認証エラー：') + code;
+};
+window.setTimeout(() => {
+  if (!document.querySelector('#support-verification iframe')) {
+    statusLine.textContent = en ? 'Verification did not load. Reload this page or try another browser.' : '認証欄を読み込めませんでした。再読み込みするか、別のブラウザでお試しください。';
   }
-}
+}, 12000);
 
 supportForm.addEventListener('submit', async (event) => {
   event.preventDefault();
@@ -42,12 +36,16 @@ supportForm.addEventListener('submit', async (event) => {
     return;
   }
   pending = true;
+  preserveResult = true;
   submitButton.disabled = true;
   show('sending');
   try {
+    const payload = new URLSearchParams(new FormData(supportForm));
+    payload.set('cf-turnstile-response', verified);
     const response = await fetch(api + '/submit', {
       method: 'POST',
-      body: new URLSearchParams(new FormData(supportForm)),
+      body: payload,
+      signal: AbortSignal.timeout(15000),
     });
     const result = await response.json();
     if (response.status === 429) {
@@ -65,15 +63,10 @@ supportForm.addEventListener('submit', async (event) => {
   } catch {
     show('failed');
   } finally {
-    verified = false;
+    verified = '';
     pending = false;
     submitButton.disabled = false;
-    window.turnstile.reset(widget);
+    window.turnstile.reset('#support-verification');
   }
 });
 
-if (window.turnstile) {
-  window.turnstile.ready(initialize);
-} else {
-  show('failed');
-}
