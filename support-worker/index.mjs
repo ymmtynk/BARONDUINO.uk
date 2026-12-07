@@ -4,6 +4,7 @@ const fields = [
   ['product', '製品・基板リビジョン / Product and board revisions', 160],
   ['purchase', '購入先・購入時期 / Retailer and purchase date', 200],
   ['environment', '使用環境 / Environment', 300],
+  ['body_fw', 'BODYファームウェア版 / BODY firmware version', 80],
   ['details', '症状・試したこと / Issue and steps tried', 4000],
 ];
 
@@ -17,7 +18,7 @@ export default {
     const path = new URL(request.url).pathname;
     if (request.headers.get('Origin') !== origin) return json({ error: 'origin' }, 403);
     if (path === '/config' && request.method === 'GET') {
-      return json({ siteKey: env.TURNSTILE_SITE_KEY });
+      return json({ siteKey: env.TURNSTILE_SITE_KEY, bodyFirmware: true });
     }
     if (path !== '/submit' || request.method !== 'POST') return json({ error: 'route' }, 404);
     const ip = request.headers.get('CF-Connecting-IP');
