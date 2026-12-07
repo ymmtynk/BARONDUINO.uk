@@ -58,3 +58,15 @@ a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #337
 
 .site-languages a { display: inline-flex; align-items: center; gap: 5px; }
 .site-languages img { width: 18px; height: 12px; object-fit: contain; display: block; }
+
+#support-form textarea {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  max-width: 48rem;
+  min-height: 14rem;
+  margin-top: 0.35rem;
+  padding: 0.65rem 0.8rem;
+  font: inherit;
+  resize: vertical;
+}
