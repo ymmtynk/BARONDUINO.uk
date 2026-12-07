@@ -70,3 +70,50 @@ a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #337
   font: inherit;
   resize: vertical;
 }
+
+#support-form input {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  max-width: 48rem;
+  margin-top: 0.35rem;
+  padding: 0.65rem 0.8rem;
+  font: inherit;
+}
+
+#support-form .required-mark {
+  color: #aa182c;
+  margin-inline-start: 0.45em;
+}
+
+.support-revision {
+  margin: 0.75rem 0 1.25rem;
+  max-width: 32rem;
+}
+
+.support-revision-image {
+  position: relative;
+}
+
+.support-revision-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.support-revision-highlight {
+  box-sizing: border-box;
+  position: absolute;
+  left: 35.5%;
+  top: 73.8%;
+  width: 10.7%;
+  height: 8.5%;
+  border: 2px solid #ff303d;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px #fff;
+}
+
+.support-revision figcaption {
+  margin-top: 0.35rem;
+  font-size: 0.875rem;
+}

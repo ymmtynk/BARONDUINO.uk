@@ -6,7 +6,7 @@
 <title>サポート | BARONDUINO Every</title>
 <meta name="description" content="BARONDUINO Everyのお問い合わせ先と、お問い合わせ時に添えていただきたい情報。">
 <link rel="icon" href="/assets/favicon.png" type="image/png">
-<link rel="stylesheet" href="/style.css?v=support-02">
+<link rel="stylesheet" href="/style.css?v=support-03">
 <link rel="alternate" hreflang="ja" href="https://baronduino.uk/every/support/">
 <link rel="alternate" hreflang="en" href="https://baronduino.uk/en/every/support/">
 <script src="/every/support/form.js?v=03" defer></script>
@@ -28,11 +28,13 @@
 <p><a href="/every/faq/">Q&amp;A</a></p>
 <p>Q&amp;Aで解決しない場合は、分かる範囲で以下をご記入ください。</p>
 <form id="support-form" method="post" data-sending="送信中…" data-sent="お問い合わせを受け付けました。" data-failed="送信できませんでした。時間をおいて再度お試しください。" data-limited="送信回数の上限に達しました。1分ほどおいて再度お試しください。">
-<p><label>返信先メールアドレス（必須）<br><input name="email" type="email" autocomplete="email" maxlength="254" required></label></p>
+<p><label>返信先メールアドレス<strong class="required-mark">※必須</strong><br><input name="email" type="email" autocomplete="email" maxlength="254" required></label></p>
 <p><label>製品名・基板リビジョン（HEAD／BODY）<br><input name="product" maxlength="160" aria-describedby="board-revision-hint"></label><br><small id="board-revision-hint">HEADは基板表面の「Every / HEAD」の横にある印字を確認してください（例：REV.A11）。BODYの版が分からない場合は、HEADだけで構いません。</small></p>
+<figure class="support-revision"><div class="support-revision-image"><img src="/assets/product/head_top_t.png" width="2540" height="1018" alt="BARONDUINO Every HEAD Rev.A11の基板表面"><span class="support-revision-highlight" aria-hidden="true"></span></div><figcaption>赤枠はHEADの基板リビジョンの印字位置です。</figcaption></figure>
+<p><label for="body-fw">BODYファームウェア版（任意）</label><input id="body-fw" name="body_fw" maxlength="80" aria-describedby="body-fw-hint"><small id="body-fw-hint">ファームウェアの版が分かる場合は、そのまま入力してください。不明なら空欄で構いません。</small></p>
 <p><label>購入先・おおよその購入時期<br><input name="purchase" maxlength="200"></label></p>
 <p><label>使用環境（OS・Arduino IDEのバージョンなど）<br><input name="environment" maxlength="300"></label></p>
-<p><label>症状・エラーメッセージ・試したこと（必須）<br><textarea name="details" rows="10" maxlength="4000" required></textarea></label></p>
+<p><label>症状・エラーメッセージ・試したこと<strong class="required-mark">※必須</strong><br><textarea name="details" rows="10" maxlength="4000" required></textarea></label></p>
 <div id="support-verification" class="cf-turnstile" data-sitekey="0x4AAAAAAGj4qCLSPlNxOSG2" data-action="support" data-callback="supportVerified" data-expired-callback="supportVerificationExpired" data-error-callback="supportVerificationError"></div>
 <button class="button" type="submit">問い合わせを送信</button>
 <p id="support-status" role="status">認証欄を読み込んでいます…</p>
