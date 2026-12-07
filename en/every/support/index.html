@@ -9,7 +9,8 @@
 <link rel="stylesheet" href="/style.css">
 <link rel="alternate" hreflang="ja" href="https://baronduino.uk/every/support/">
 <link rel="alternate" hreflang="en" href="https://baronduino.uk/en/every/support/">
-<script src="/every/support/contact.js" defer></script>
+<script src="/every/support/form.js?v=03" defer></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" defer></script>
 </head>
 <body>
 <header class="site-header">
@@ -24,15 +25,19 @@
 <main>
 <section>
 <h1>Support</h1>
-<p>If the <a href="/en/every/faq/">Q&amp;A</a> doesn't resolve your question, use the button below to show the support email address.</p>
-<p><button class="button" type="button" id="reveal-contact" hidden>Show email address</button><span id="contact-address" aria-live="polite"></span><noscript>Enable JavaScript to display the email address.</noscript></p>
-<p>Please include the following details if available.</p>
-<ul>
-<li>Product name and board revision for HEAD and BODY, as applicable</li>
-<li>Where and when you bought it (approximate month and year are fine)</li>
-<li>Operating system and Arduino IDE version</li>
-<li>What happened, any error messages, and what you've already tried</li>
-</ul>
+<p><a href="/en/every/faq/">Q&amp;A</a></p>
+<p>If the Q&amp;A does not resolve your issue, tell us what happened using this form.</p>
+<form id="support-form" method="post" data-sending="Sending…" data-sent="Your request was sent." data-failed="Could not submit your request. Please try again later." data-limited="Too many attempts. Please wait a minute before trying again.">
+<p><label>Reply email address (required)<br><input name="email" type="email" autocomplete="email" maxlength="254" required></label></p>
+<p><label>Product and board revisions (HEAD / BODY)<br><input name="product" maxlength="160"></label></p>
+<p><label>Retailer and approximate purchase date<br><input name="purchase" maxlength="200"></label></p>
+<p><label>Environment (OS, Arduino IDE version)<br><input name="environment" maxlength="300"></label></p>
+<p><label>Issue, error messages, and steps tried (required)<br><textarea name="details" rows="7" maxlength="4000" required></textarea></label></p>
+<div id="support-verification" class="cf-turnstile" data-sitekey="0x4AAAAAAGj4qCLSPlNxOSG2" data-action="support" data-callback="supportVerified" data-expired-callback="supportVerificationExpired" data-error-callback="supportVerificationError"></div>
+<button class="button" type="submit">Send request</button>
+<p id="support-status" role="status">Loading verification…</p>
+</form>
+<noscript>Enable JavaScript to submit a request.</noscript>
 </section>
 </main>
 <footer>BARONDUINO for EveryBODY, EveryBODY for BARONDUINO.<br>© 2026 BARONDUINO · <a href="/en/rights/">Copyright and licensing</a><br>Arduino is a trademark of Arduino S.r.l.<br><a href="/en/every/faq/">Q&amp;A and support</a></footer>
