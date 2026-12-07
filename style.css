@@ -59,26 +59,94 @@ a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #337
 .site-languages a { display: inline-flex; align-items: center; gap: 5px; }
 .site-languages img { width: 18px; height: 12px; object-fit: contain; display: block; }
 
+.support-page {
+  font-size: 0.9375rem;
+}
+
+.support-page > section {
+  padding-block: 1rem;
+}
+
+.support-page h1 {
+  margin: 0 0 0.25rem;
+  font-size: 1.8rem;
+}
+
+.support-page > section > p {
+  margin: 0 0 0.65rem;
+}
+
+.support-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.4rem 1rem;
+  max-width: 48rem;
+}
+
+.support-fields > p,
+#support-form > p {
+  margin: 0 0 0.4rem;
+}
+
+#support-form input,
 #support-form textarea {
   box-sizing: border-box;
   display: block;
   width: 100%;
   max-width: 48rem;
-  min-height: 14rem;
-  margin-top: 0.35rem;
-  padding: 0.65rem 0.8rem;
-  font: inherit;
+  margin-top: 0.2rem;
+  padding: 0.3rem 0.5rem;
+  font: 0.875rem/1.4 system-ui, sans-serif;
+}
+
+#support-form textarea {
+  min-height: 6rem;
   resize: vertical;
 }
 
-#support-form input {
-  box-sizing: border-box;
-  display: block;
-  width: 100%;
-  max-width: 48rem;
-  margin-top: 0.35rem;
-  padding: 0.65rem 0.8rem;
-  font: inherit;
+.support-help-link {
+  display: inline-grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-size: 0.8rem;
+  line-height: 1;
+  text-decoration: none;
+  vertical-align: middle;
+}
+
+.support-help-links {
+  white-space: nowrap;
+  margin-inline-start: 0.4rem;
+  font-size: 0.85em;
+}
+
+.support-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.8rem;
+}
+
+.support-actions > p {
+  margin: 0;
+}
+
+.support-page .support-help article {
+  scroll-margin-top: 1rem;
+  margin-block: 0.8rem;
+}
+
+.support-help h3,
+.support-help article > p {
+  margin: 0 0 0.3rem;
+}
+
+@media (max-width: 540px) {
+  .support-fields { grid-template-columns: minmax(0, 1fr); }
+  #support-form input, #support-form textarea { font-size: 1rem; }
 }
 
 #support-form .required-mark {

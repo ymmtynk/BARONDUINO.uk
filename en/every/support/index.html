@@ -6,7 +6,7 @@
 <title>Support | BARONDUINO Every</title>
 <meta name="description" content="Contact BARONDUINO Every support and find out what to include in your email.">
 <link rel="icon" href="/assets/favicon.png" type="image/png">
-<link rel="stylesheet" href="/style.css?v=support-04">
+<link rel="stylesheet" href="/style.css?v=support-05">
 <link rel="alternate" hreflang="ja" href="https://baronduino.uk/every/support/">
 <link rel="alternate" hreflang="en" href="https://baronduino.uk/en/every/support/">
 <script src="/every/support/form.js?v=03" defer></script>
@@ -22,24 +22,32 @@
   </nav>
 </header>
 <nav class="every-nav" aria-label="Every pages"><span class="every-nav-label">Every</span><div><a href="/en/every/">Overview</a><a href="/en/every/start/">Getting Started</a><a href="/en/every/faq/">Q&amp;A</a><a href="/en/every/support/" aria-current="page">Support</a></div></nav>
-<main>
+<main class="support-page">
 <section>
 <h1>Support</h1>
-<p><a href="/en/every/faq/">Q&amp;A</a></p>
-<p>If the Q&amp;A does not resolve your issue, tell us what happened using this form.</p>
+<p>If the <a href="/en/every/faq/">Q&amp;A</a> did not help, fill in what you know.</p>
 <form id="support-form" method="post" data-sending="Sending…" data-sent="Your request was sent." data-failed="Could not submit your request. Please try again later." data-limited="Too many attempts. Please wait a minute before trying again.">
+<div class="support-fields">
 <p><label>Reply email address<strong class="required-mark">Required</strong><br><input name="email" type="email" autocomplete="email" maxlength="254" required></label></p>
-<p><label>Product and board revisions (HEAD / BODY)<br><input name="product" maxlength="160" aria-describedby="board-revision-hint"></label><br><small id="board-revision-hint">Check the marking inside each red box. Enter any revision you can identify.</small></p>
-<div class="support-revisions"><figure class="support-revision"><div class="support-revision-image"><img src="/assets/product/head_top_t.png" width="2540" height="1018" alt="Top of the BARONDUINO Every HEAD board, revision A11"><span class="support-revision-highlight" aria-hidden="true"></span></div><figcaption>HEAD · REV.A11</figcaption></figure><figure class="support-revision support-revision--body"><div class="support-revision-image"><img src="/assets/product/body-reva4-revision-top.png" width="3300" height="3000" alt="Top of the BODY board with REV.A4 marked in red"><span class="support-revision-highlight" aria-hidden="true"></span></div><figcaption>BODY · REV.A4</figcaption></figure></div>
-<p><label for="body-fw">BODY firmware version (optional)</label><input id="body-fw" name="body_fw" maxlength="80" aria-describedby="body-fw-hint"><small id="body-fw-hint">If you know the firmware version, enter it as shown. Leave this field blank if unknown.</small></p>
+<p><label for="product-info">Product and board revisions</label><span class="support-help-links">HEAD <a class="support-help-link" href="#head-revision" aria-label="How to check the HEAD revision" title="How to check the HEAD revision">?</a> &nbsp; BODY <a class="support-help-link" href="#body-revision" aria-label="How to check the BODY revision" title="How to check the BODY revision">?</a></span><input id="product-info" name="product" maxlength="160"></p>
+<p><label for="body-fw">BODY firmware version</label> <a class="support-help-link" href="#body-firmware" aria-label="How to check the BODY firmware version" title="How to check the BODY firmware version">?</a><input id="body-fw" name="body_fw" maxlength="80"></p>
 <p><label>Retailer and approximate purchase date<br><input name="purchase" maxlength="200"></label></p>
 <p><label>Environment (OS, Arduino IDE version)<br><input name="environment" maxlength="300"></label></p>
-<p><label>Issue, error messages, and steps tried<strong class="required-mark">Required</strong><br><textarea name="details" rows="10" maxlength="4000" required></textarea></label></p>
+</div>
+<p><label>Issue, error messages, and steps tried<strong class="required-mark">Required</strong><br><textarea name="details" rows="5" maxlength="4000" required></textarea></label></p>
+<div class="support-actions">
 <div id="support-verification" class="cf-turnstile" data-sitekey="0x4AAAAAAGj4qCLSPlNxOSG2" data-action="support" data-callback="supportVerified" data-expired-callback="supportVerificationExpired" data-error-callback="supportVerificationError"></div>
 <button class="button" type="submit">Send request</button>
 <p id="support-status" role="status">Loading verification…</p>
+</div>
 </form>
 <noscript>Enable JavaScript to submit a request.</noscript>
+</section>
+<section class="support-help" aria-labelledby="support-help-title">
+<h2 id="support-help-title">Finding revision and version information</h2>
+<article id="head-revision"><h3>How to check the HEAD revision</h3><p>Look for the marking next to Every / HEAD on the component side. The red box shows REV.A11.</p><div class="support-revisions"><figure class="support-revision"><div class="support-revision-image"><img src="/assets/product/head_top_t.png" width="2540" height="1018" alt="Top of the BARONDUINO Every HEAD board, revision A11"><span class="support-revision-highlight" aria-hidden="true"></span></div><figcaption>HEAD · REV.A11</figcaption></figure></div><a href="#product-info">Back to board field</a></article>
+<article id="body-revision"><h3>How to check the BODY revision</h3><p>The revision is printed on the component side near the Every / BODY logo (for example, REV.A4). The pedestal covers it on the assembled BODY shown here. If you cannot see it, skip the BODY revision.</p><div class="support-revisions"><figure class="support-revision"><div class="support-revision-image"><img src="/assets/product/body_ped_t_s.png" width="1400" height="1250" alt="Assembled BODY with pedestal installed"></div><figcaption>BODY with pedestal installed</figcaption></figure></div><a href="#product-info">Back to board field</a></article>
+<article id="body-firmware"><h3>How to check the BODY firmware version</h3><p>On firmware Rev.7, leave HEAD out, connect BODY via USB, select the BODY port in Arduino IDE and open Serial Monitor. The message [BODY FW R7]: no HEAD identifies Rev.7.</p><p>On Windows you can also look for REV_0007 in the device’s Hardware Ids. On macOS, look under System Information → USB → BODY → Version. If no firmware version is shown or you are unsure, leave the field blank.</p><a href="#body-fw">Back to firmware field</a></article>
 </section>
 </main>
 <footer>BARONDUINO for EveryBODY, EveryBODY for BARONDUINO.<br>© 2026 BARONDUINO · <a href="/en/rights/">Copyright and licensing</a><br>Arduino is a trademark of Arduino S.r.l.<br><a href="/en/every/faq/">Q&amp;A and support</a></footer>
