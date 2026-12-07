@@ -29,7 +29,7 @@
 <p>Q&amp;Aで解決しない場合は、分かる範囲で以下をご記入ください。</p>
 <form id="support-form" method="post" data-sending="送信中…" data-sent="お問い合わせを受け付けました。" data-failed="送信できませんでした。時間をおいて再度お試しください。" data-limited="送信回数の上限に達しました。1分ほどおいて再度お試しください。">
 <p><label>返信先メールアドレス（必須）<br><input name="email" type="email" autocomplete="email" maxlength="254" required></label></p>
-<p><label>製品名・基板リビジョン（HEAD／BODY）<br><input name="product" maxlength="160"></label></p>
+<p><label>製品名・基板リビジョン（HEAD／BODY）<br><input name="product" maxlength="160" aria-describedby="board-revision-hint"></label><br><small id="board-revision-hint">HEADは基板表面の「Every / HEAD」の横にある印字を確認してください（例：REV.A11）。BODYの版が分からない場合は、HEADだけで構いません。</small></p>
 <p><label>購入先・おおよその購入時期<br><input name="purchase" maxlength="200"></label></p>
 <p><label>使用環境（OS・Arduino IDEのバージョンなど）<br><input name="environment" maxlength="300"></label></p>
 <p><label>症状・エラーメッセージ・試したこと（必須）<br><textarea name="details" rows="10" maxlength="4000" required></textarea></label></p>

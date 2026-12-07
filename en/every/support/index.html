@@ -29,7 +29,7 @@
 <p>If the Q&amp;A does not resolve your issue, tell us what happened using this form.</p>
 <form id="support-form" method="post" data-sending="Sending…" data-sent="Your request was sent." data-failed="Could not submit your request. Please try again later." data-limited="Too many attempts. Please wait a minute before trying again.">
 <p><label>Reply email address (required)<br><input name="email" type="email" autocomplete="email" maxlength="254" required></label></p>
-<p><label>Product and board revisions (HEAD / BODY)<br><input name="product" maxlength="160"></label></p>
+<p><label>Product and board revisions (HEAD / BODY)<br><input name="product" maxlength="160" aria-describedby="board-revision-hint"></label><br><small id="board-revision-hint">For HEAD, look for the marking next to “Every / HEAD” on the top of the board (for example, REV.A11). If you don’t know the BODY revision, just enter the HEAD revision.</small></p>
 <p><label>Retailer and approximate purchase date<br><input name="purchase" maxlength="200"></label></p>
 <p><label>Environment (OS, Arduino IDE version)<br><input name="environment" maxlength="300"></label></p>
 <p><label>Issue, error messages, and steps tried (required)<br><textarea name="details" rows="10" maxlength="4000" required></textarea></label></p>
