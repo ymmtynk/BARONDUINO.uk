@@ -1,0 +1,14 @@
+name = "baronduino-support"
+main = "index.mjs"
+compatibility_date = "2026-12-07"
+workers_dev = false
+preview_urls = false
+routes = [{ pattern = "support-api.baronduino.uk", custom_domain = true }]
+
+[[send_email]]
+name = "SUPPORT_MAIL"
+
+[[ratelimits]]
+name = "SUPPORT_RATE"
+namespace_id = "11001"
+simple = { limit = 4, period = 60 }

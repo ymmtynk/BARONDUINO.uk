@@ -9,7 +9,8 @@
 <link rel="stylesheet" href="/style.css">
 <link rel="alternate" hreflang="ja" href="https://baronduino.uk/every/support/">
 <link rel="alternate" hreflang="en" href="https://baronduino.uk/en/every/support/">
-<script src="/every/support/contact.js" defer></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" defer></script>
+<script src="/every/support/form.js" defer></script>
 </head>
 <body>
 <header class="site-header">
@@ -24,15 +25,19 @@
 <main>
 <section>
 <h1>サポート</h1>
-<p><a href="/every/faq/">Q&amp;A</a>で解決しない場合は、下のボタンからメールアドレスを表示してお問い合わせください。</p>
-<p><button class="button" type="button" id="reveal-contact" hidden>メールアドレスを表示</button><span id="contact-address" aria-live="polite"></span><noscript>メールアドレスを表示するにはJavaScriptを有効にしてください。</noscript></p>
-<p>状況を確認しやすくするため、分かる範囲で以下をお知らせください。</p>
-<ul>
-<li>製品名と基板リビジョン（HEAD／BODYそれぞれ）</li>
-<li>購入先と購入時期（おおよその年月で構いません）</li>
-<li>使用環境（OS、Arduino IDEのバージョンなど）</li>
-<li>症状、エラーメッセージ、すでに試したこと</li>
-</ul>
+<p><a href="/every/faq/">Q&amp;A</a></p>
+<p>Q&amp;Aで解決しない場合は、分かる範囲で以下をご記入ください。</p>
+<form id="support-form" method="post" data-sending="送信中…" data-sent="お問い合わせを受け付けました。" data-failed="送信できませんでした。時間をおいて再度お試しください。" data-limited="送信回数の上限に達しました。1分ほどおいて再度お試しください。">
+<p><label>返信先メールアドレス（必須）<br><input name="email" type="email" autocomplete="email" maxlength="254" required></label></p>
+<p><label>製品名・基板リビジョン（HEAD／BODY）<br><input name="product" maxlength="160"></label></p>
+<p><label>購入先・おおよその購入時期<br><input name="purchase" maxlength="200"></label></p>
+<p><label>使用環境（OS・Arduino IDEのバージョンなど）<br><input name="environment" maxlength="300"></label></p>
+<p><label>症状・エラーメッセージ・試したこと（必須）<br><textarea name="details" rows="7" maxlength="4000" required></textarea></label></p>
+<div id="support-verification"></div>
+<button class="button" type="submit" disabled>問い合わせを送信</button>
+<p id="support-status" role="status"></p>
+</form>
+<noscript>送信するにはJavaScriptを有効にしてください。</noscript>
 </section>
 </main>
 <footer>BARONDUINO for EveryBODY, EveryBODY for BARONDUINO.<br>BARONDUINO · BORN TO BE EMBEDDED.<br>© 2026 BARONDUINO　<a href="/rights/">著作権・ライセンス</a><br>Arduino is a trademark of Arduino S.r.l.<br><a href="/every/faq/">Q&amp;A・サポート</a></footer>
